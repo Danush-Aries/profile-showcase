@@ -31,6 +31,7 @@
   .stat .num{font-size:1.7rem;font-weight:800;color:var(--amber)}
   .stat .l{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
   .repo{border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px;background:var(--panel)}
+  .repo{overflow-wrap:anywhere}
   .repo h3{font-size:1rem}
   .repo h3 a{color:var(--txt)}
   .repo p{color:var(--mut);font-size:.9rem;margin-top:6px}
@@ -54,7 +55,7 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="name">Dhanush Shankar</div>
+    <h1 class="name">Dhanush Shankar</h1>
     <div class="role">AI &amp; Security Engineer · Python · LLM · MCP</div>
     <p class="tagline">
       B.Tech CSE graduate (2026) who designs agents that do things in the real world — read files, drive browsers,
@@ -93,8 +94,8 @@
   </section>
 
   <section>
-    <h2>Featured projects <span id="reposStatus" class="status"></span></h2>
-    <div id="repos"></div>
+    <h2>Featured projects <span id="reposStatus" class="status" role="status"></span></h2>
+    <div id="repos"><a href="https://github.com/Danush-Aries?tab=repositories">Browse projects on GitHub</a></div>
   </section>
 
   <section>
@@ -108,7 +109,7 @@
   </section>
 
   <section>
-    <h2>Now — shipping this month</h2>
+    <h2>Project areas</h2>
     <div class="cw"><span class="dot"></span><div><b>Portfolio sites</b> — a Three.js/R3F 3D experience and an editorial-minimal build.</div></div>
     <div class="cw"><span class="dot"></span><div><b>LLM red-team harness</b> — indirect prompt-injection probes for <a href="https://github.com/Danush-Aries/llm-fragility-lab">llm-fragility-lab</a>.</div></div>
     <div class="cw"><span class="dot"></span><div><b>CTF recon MCP</b> — subfinder → httpx → nuclei behind one Claude Code tool.</div></div>
@@ -150,7 +151,7 @@
       repos.push(...batch);
       if (batch.length < 100) break;
     }
-    const favorites = ["jarvis", "breachintel", "cve-advisor", "praetor", "promptdiff", "computer-use-agent", "mcp-sentinel", "sast-scanner"];
+    const favorites = ["route-arena", "promptdiff", "tokenwatch", "mcp-sentinel", "jarvis", "customer-support-agent", "financial-data-analyst", "network-intrusion-analyzer"];
     const want = repos
       .filter(r => favorites.includes(r.name))
       .sort((a, b) => favorites.indexOf(a.name) - favorites.indexOf(b.name));
@@ -160,6 +161,10 @@
 
     document.getElementById("reposStatus").textContent = `(${repos.length} public repos · ${totalStars} stars)`;
     const box = document.getElementById("repos");
+    if (!want.length) {
+      document.getElementById("reposStatus").textContent = "— no featured projects available";
+      return;
+    }
     box.replaceChildren();
     want.forEach(r => {
       const el = document.createElement("div");
@@ -182,13 +187,6 @@
     document.querySelectorAll(".stat .num").forEach(el => {
       if (el.textContent === "…" || el.textContent === "★—") el.textContent = "—";
     });
-    const box = document.getElementById("repos");
-    if (!box.children.length) {
-      const link = document.createElement("a");
-      link.href = "https://github.com/Danush-Aries?tab=repositories";
-      link.textContent = "Browse projects on GitHub";
-      box.append(link);
-    }
   }
 })();
 </script>
