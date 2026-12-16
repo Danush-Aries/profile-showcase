@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Dhanush Shankar — AI & Security Engineer</title>
-<meta name="description" content="Dhanush Shankar · AI & Security Engineer · 60+ open-source repos · LLM agents, offensive security, full-stack tooling · Open to AI/ML, Cyber & SDE roles" />
+<meta name="description" content="Dhanush Shankar · AI & Security Engineer · LLM agents, offensive security, full-stack tooling · Open to AI/ML, Cyber & SDE roles" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
 <style>
   :root{
@@ -28,9 +28,10 @@
   h2::before{content:"";width:4px;height:18px;background:var(--amber);border-radius:2px;display:inline-block}
   .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
-  .stat .n{font-size:1.7rem;font-weight:800;color:var(--amber)}
+  .stat .num{font-size:1.7rem;font-weight:800;color:var(--amber)}
   .stat .l{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
   .repo{border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px;background:var(--panel)}
+  .repo{overflow-wrap:anywhere}
   .repo h3{font-size:1rem}
   .repo h3 a{color:var(--txt)}
   .repo p{color:var(--mut);font-size:.9rem;margin-top:6px}
@@ -54,11 +55,11 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="name">Dhanush Shankar</div>
+    <h1 class="name">Dhanush Shankar</h1>
     <div class="role">AI &amp; Security Engineer · Python · LLM · MCP</div>
     <p class="tagline">
-      Final-year CSE who designs agents that do things in the real world — read files, drive browsers,
-      triage CVEs, run desktops, defend LLMs from themselves. <b>60+ open-source repos shipped.</b>
+      B.Tech CSE graduate (2026) who designs agents that do things in the real world — read files, drive browsers,
+      triage CVEs, run desktops, defend LLMs from themselves.
     </p>
     <div class="chips">
       <div class="chip"><b>Open to</b> AI/ML · Cyber · SDE</div>
@@ -93,22 +94,22 @@
   </section>
 
   <section>
-    <h2>Featured projects <span id="reposStatus" class="status"></span></h2>
-    <div id="repos"></div>
+    <h2>Featured projects <span id="reposStatus" class="status" role="status"></span></h2>
+    <div id="repos"><a href="https://github.com/Danush-Aries?tab=repositories">Browse projects on GitHub</a></div>
   </section>
 
   <section>
     <h2>Focus areas</h2>
     <div class="grid2">
       <div class="card"><h4>AI / LLM ENGINEERING</h4>Claude Agent SDK · MCP · Ollama · LangChain · RAG · prompt caching · agentic workflows</div>
-      <div class="card"><h4>LLM &amp; APPF SECURITY</h4>OWASP LLM Top 10 · prompt-injection labs · MCP supply-chain auditing · LLM red-teaming</div>
+      <div class="card"><h4>LLM &amp; APP SECURITY</h4>OWASP LLM Top 10 · prompt-injection labs · MCP supply-chain auditing · LLM red-teaming</div>
       <div class="card"><h4>OFFENSIVE SECURITY</h4>Burp · Nmap · Metasploit · Wireshark · Shodan · Kali · HTB / TryHackMe / PortSwigger</div>
       <div class="card"><h4>FULL-STACK TOOLING</h4>Python · TypeScript · React · Next.js · FastAPI · Docker · CI/CD · GitOps</div>
     </div>
   </section>
 
   <section>
-    <h2>Now — shipping this month</h2>
+    <h2>Project areas</h2>
     <div class="cw"><span class="dot"></span><div><b>Portfolio sites</b> — a Three.js/R3F 3D experience and an editorial-minimal build.</div></div>
     <div class="cw"><span class="dot"></span><div><b>LLM red-team harness</b> — indirect prompt-injection probes for <a href="https://github.com/Danush-Aries/llm-fragility-lab">llm-fragility-lab</a>.</div></div>
     <div class="cw"><span class="dot"></span><div><b>CTF recon MCP</b> — subfinder → httpx → nuclei behind one Claude Code tool.</div></div>
@@ -125,6 +126,7 @@
     </div>
   </section>
 
+</main>
 <footer>
   <div class="wrap">Built with vanilla HTML · Data pulled live from the GitHub API · <a href="https://github.com/Danush-Aries/profile-showcase">Open source</a></div>
 </footer>
@@ -133,12 +135,23 @@
 (async () => {
   const gh = "https://api.github.com/users/Danush-Aries";
   try {
-    const u = await (await fetch(gh)).json();
+    const getJSON = async (url) => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("GitHub API: " + response.status);
+      return response.json();
+    };
+    const u = await getJSON(gh);
     const nums = [u.public_repos, "★—", u.followers, u.following];
     document.querySelectorAll(".stat .num").forEach((el, i) => el.textContent = nums[i] ?? "—");
 
-    const repos = await (await fetch(gh + "/repos?sort=updated&per_page=100")).json();
-    const favorites = ["jarvis", "breachintel", "cve-advisor", "praetor", "promptdiff", "computer-use-agent", "mcp-sentinel", "sast-scanner"];
+    const repos = [];
+    for (let page = 1; ; page++) {
+      const batch = await getJSON(gh + "/repos?sort=updated&per_page=100&page=" + page);
+      if (!Array.isArray(batch)) throw new Error("Unexpected repository response");
+      repos.push(...batch);
+      if (batch.length < 100) break;
+    }
+    const favorites = ["route-arena", "promptdiff", "tokenwatch", "mcp-sentinel", "jarvis", "customer-support-agent", "financial-data-analyst", "network-intrusion-analyzer"];
     const want = repos
       .filter(r => favorites.includes(r.name))
       .sort((a, b) => favorites.indexOf(a.name) - favorites.indexOf(b.name));
@@ -148,18 +161,32 @@
 
     document.getElementById("reposStatus").textContent = `(${repos.length} public repos · ${totalStars} stars)`;
     const box = document.getElementById("repos");
-    box.innerHTML = "";
+    if (!want.length) {
+      document.getElementById("reposStatus").textContent = "— no featured projects available";
+      return;
+    }
+    box.replaceChildren();
     want.forEach(r => {
       const el = document.createElement("div");
       el.className = "repo";
-      el.innerHTML = `
-        <h3><a href="${r.html_url}">${r.name}</a></h3>
-        <p>${r.description || ""}</p>
-        <div class="meta"><b>⭐ ${r.stargazers_count}</b> · <b>${r.language || ""}</b> · updated ${new Date(r.updated_at).toLocaleDateString()}</div>`;
+      const heading = document.createElement("h3");
+      const link = document.createElement("a");
+      link.href = "https://github.com/Danush-Aries/" + encodeURIComponent(r.name);
+      link.textContent = r.name;
+      heading.append(link);
+      const description = document.createElement("p");
+      description.textContent = r.description || "";
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = "⭐ " + r.stargazers_count + " · " + (r.language || "Unknown") + " · updated " + new Date(r.updated_at).toLocaleDateString();
+      el.append(heading, description, meta);
       box.appendChild(el);
     });
   } catch (e) {
-    document.querySelector(".status").textContent = "— could not reach GitHub API";
+    document.getElementById("reposStatus").textContent = "— could not reach GitHub API";
+    document.querySelectorAll(".stat .num").forEach(el => {
+      if (el.textContent === "…" || el.textContent === "★—") el.textContent = "—";
+    });
   }
 })();
 </script>
